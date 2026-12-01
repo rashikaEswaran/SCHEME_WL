@@ -1,11 +1,14 @@
+const bcrypt=require("bcrypt");
 const User=require("../models/user")
 const loginUsers=async(req,res)=>{
     try{
-        const {name,email,password,age}=req.body
+        const {name,email,password}=req.body
+        const hasedpassword=await bcrypt.hash(password,10)    
+
         const  user=new User({
             name,
             email,
-            password
+            password:hasedpassword
         })
         
         const exitingUsers= await User.findOne({email})
@@ -16,18 +19,7 @@ const loginUsers=async(req,res)=>{
                 exits:true,
                 message:"User already exiting"
             })
-        }
-        
-    
-        if(!name || !email || !password )
-        {
-            return res.status(400).json({
-                success:false,
-                message:"kindly fill all above fields!"
-            })
-        }
-
-         await user.save()
+        }await user.save()
         res.status(200).json({
             success:true,
             message:"data stored success!!",
@@ -36,11 +28,42 @@ const loginUsers=async(req,res)=>{
 
     }catch(error)
     {
+        if(error.message==="validationError")
+        {
+            return res.status(400).json({
+               success:false,
+               message:error.message
+            })
+        }
+
+        if(error.code===11000)
+        {
+            return res.status(409).json({
+                success:true,
+                message:"Duplicate entry!"
+            })
+        }
         res.status(500).json({
             success:false,
             message:"Registered!!!",
             data:error
         })
     }
+} 
+const getUsers= async (req,res)=>{
+    try{
+         const users=await User.find().select("-password")
+         res.status(200).json({
+            success:true,
+            message:"fetched datas success!!!",
+            data:users
+         })
+    }catch(error)
+    {
+        res.status(500).json({
+            success:false,
+            message:error.data
+        })
+    }
 }
-module.exports={loginUsers}
+module.exports={loginUsers,getUsers}

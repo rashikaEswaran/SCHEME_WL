@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+
 import { Link, useLocation } from "react-router-dom";
+import API from "../components/formSchema/api";
 
 function Dashboard()
 {
@@ -14,12 +16,35 @@ function Dashboard()
         const response=await API.get("/api/get");
         console.log(data)
     }
+    
 
     useEffect(()=>
     {
         setUserdata(location.state);
 
     },)
+
+    const [userdetails,setUserdetails]=useState([]);
+     useEffect(()=>{
+        const getdata=async ()=>
+        {
+            try
+            {
+                const response=await API.get("/api/user/getuser");
+                if(response.data.success===true)
+                {
+                    setUserdetails(response.data.data)
+                }else{
+                    console.log(response.data.message)
+                }
+            }catch(error)
+            {
+                console.log(error.message)
+            }
+          
+        }
+        getdata();
+     },[])
 
 
     return(
@@ -34,6 +59,30 @@ function Dashboard()
                 <Link to={"/orgsetting" } className="rounded-4xl bg-amber-300 w-45 text-center">Settings</Link>
             </nav>
             <button type="button" onClick={checkendpoint}>BUTTON</button>
+
+
+            <table> 
+
+        <thead>
+            <tr>
+            <th>S.no</th>
+            <th>user_id</th>
+            <th>name</th>
+            <th>email</th>
+            </tr>
+        </thead>
+        <tbody>
+            {userdetails.map((user,index)=>(
+                <tr key={user._id}>
+                    <td>{index+1}</td>
+                    <td>{user._id}</td>
+                    <td>{user.name}</td>
+                    <td>{user.email}</td>
+                </tr>
+
+            ))}
+        </tbody>
+       </table>
         </div>
         
     );

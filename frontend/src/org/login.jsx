@@ -23,7 +23,7 @@ function Login() {
     data.preventDefault()
     console.log("inside the display")
      try{
-         const response=await API.post("/api/user/login",formdata)
+         const response=await API.post("/api/user/login",data)
        if(response.data.success===true)
        {
         console.log(response.data)
@@ -32,7 +32,7 @@ function Login() {
        }
       }catch(error)
       {
-        console.log(error.response.data);
+        console.log(error.response);
       }
   }
   function setdatas(e)

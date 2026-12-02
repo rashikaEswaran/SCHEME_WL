@@ -27,7 +27,7 @@ function Login() {
        if(response.data.success===true)
        {
         console.log(response.data)
-        alert("REGISTERED and stored in db");
+        alert("REGISTERED and stored");
         navigate("/userregister")
        }
       }catch(error)
@@ -48,7 +48,6 @@ function Login() {
       <div className="h-screen w-screen bg-slate-100 " >
 
       
-      <div> <h1 className="bg-blue-950 text-white font-extrabold  flex justify-center items-center h-23 text-2xl">SCHEMES WELFARE</h1> </div>
        
       <div className="rounded-2xl bg-white border-2 border-black shadow-lg  shadow-black w-60 h-76 flex items-center justify-center  absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex-col gap-4">
         <form onSubmit={display} className="flex flex-col gap-0.5">

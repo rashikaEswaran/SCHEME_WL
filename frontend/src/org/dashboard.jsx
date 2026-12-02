@@ -7,22 +7,19 @@ function Dashboard()
 {
     const location=useLocation();
     const[userdata,setUserdata]=useState("");
-    function display()
-    {
-        console.log(userdata)
-    }
+  
     const checkendpoint=async ()=>
     {
         const response=await API.get("/api/get");
-        console.log(data)
+        console.log(response.data)
     }
     
-
+ 
     useEffect(()=>
     {
         setUserdata(location.state);
 
-    },)
+    },[location.state])
 
     const [userdetails,setUserdetails]=useState([]);
      useEffect(()=>{
@@ -30,7 +27,7 @@ function Dashboard()
         {
             try
             {
-                const response=await API.get("/api/user/getuser");
+                const response=await API.get("/api/users/getuser");
                 if(response.data.success===true)
                 {
                     setUserdetails(response.data.data)

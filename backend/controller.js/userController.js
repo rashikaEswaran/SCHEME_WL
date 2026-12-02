@@ -1,25 +1,31 @@
 const bcrypt=require("bcrypt");
 const User=require("../models/user")
-const loginUsers=async(req,res)=>{
-    try{
-        const {name,email,password}=req.body
-        const hasedpassword=await bcrypt.hash(password,10)    
+const jwt = require("jsonwebtoken");
 
+const Signup=async(req,res)=>{
+    try{
+
+        const {name,email,password,age}=req.body
+        const hasedpassword=await bcrypt.hash(password,10)    
         const  user=new User({
             name,
             email,
-            password:hasedpassword
+            password:hasedpassword,
+            age
         })
-        
-        const exitingUsers= await User.findOne({email})
-        if(exitingUsers)
+
+
+        const existingUser= await User.findOne({email})
+        if(existingUser)
         {
             return res.status(409).json({
                 success:false,
                 exits:true,
                 message:"User already exiting"
             })
+
         }await user.save()
+
         res.status(200).json({
             success:true,
             message:"data stored success!!",
@@ -28,28 +34,76 @@ const loginUsers=async(req,res)=>{
 
     }catch(error)
     {
-        if(error.message==="validationError")
-        {
-            return res.status(400).json({
-               success:false,
-               message:error.message
-            })
-        }
-
-        if(error.code===11000)
-        {
-            return res.status(409).json({
-                success:true,
-                message:"Duplicate entry!"
-            })
-        }
         res.status(500).json({
             success:false,
-            message:"Registered!!!",
-            data:error
+            message:error.message
         })
     }
 } 
+
+
+const loginUser=async (req,res)=>{
+        try{
+        const {email,password} = req.body;
+
+
+
+        const user = await User.findOne({email});
+        if(!user)
+        {
+            return res.status(404).json({
+                success:false,
+                message:"User not found... Kindly signup"
+            });
+        }
+
+        const valid = await bcrypt.compare(
+            password,
+            user.password
+        );
+        if(!valid)
+        {
+            return res.status(401).json({
+                success:false,
+                message:"Invalid password"
+            });
+        }
+
+        const token = jwt.sign(
+            {
+                id:user._id,
+                role:"user"
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn:"1d"
+            }
+        );
+
+        res.status(200).json({
+            success:true,
+            message:"Login success",
+            token:token,
+            user:{
+                id:user._id,
+                name:user.name,
+                email:user.email
+            }
+        });
+
+
+    }
+    catch(error)
+    {
+        res.status(500).json({
+            success:false,
+            message:error.message
+        });
+    }
+}
+
+
+
 const getUsers= async (req,res)=>{
     try{
          const users=await User.find().select("-password")
@@ -66,4 +120,4 @@ const getUsers= async (req,res)=>{
         })
     }
 }
-module.exports={loginUsers,getUsers}
+module.exports={Signup,getUsers,loginUser}

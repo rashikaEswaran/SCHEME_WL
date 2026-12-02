@@ -1,21 +1,18 @@
 const express=require("express")
 const cors=require("cors")
-
 const app=express()
 app.use(cors())
 app.use(express.json())
-
 const userRoutes = require("./routes/userRoutes")
-console.log("USER ROUTES IMPORTED");
-
-
 const connectDB=require("./config/db")
 const dotenv=require("dotenv")
 dotenv.config()
 connectDB()
 
-app.use("/api/user",userRoutes)
-console.log("USER ROUTES MOUNTED");
+
+
+
+app.use("/api/users",userRoutes)
 
 app.get("/api/get",(req,res)=>
 {

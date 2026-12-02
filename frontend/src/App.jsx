@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Login from "./org/login";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Schemess from "./org/schemes";
 import Dashboard from "./org/dashboard";
@@ -8,6 +7,7 @@ import Register from "./user_registration";
 import Userdashboard from "./user/dashboard";
 import Usersetting from "./user/settings";
 import Orgsetting from "./org/settings";
+import Login from "./login";
 
 
 function App() {

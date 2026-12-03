@@ -21,7 +21,7 @@ const Signup=async(req,res)=>{
             return res.status(409).json({
                 success:false,
                 exits:true,
-                message:"User already exiting"
+                message:"User Exist!!!"
             })
 
         }await user.save()

@@ -20,7 +20,6 @@ function Login() {
 
   const display= async (e)=>{
       e.preventDefault();
-    console.log("inside the display")
 
      try{
       const response = await API.post("/api/users/loginverify", formdata)
@@ -32,7 +31,7 @@ function Login() {
         navigate("/dashboard", {state: response.data.user})
       }
     } catch(error){
-         console.log(error.response.data)
+         console.log(error.response)
     }
   }
 

@@ -1,6 +1,6 @@
 function Orgsetting() {
     return ( 
-        <div>settings</div>
+        <div><h1>Settings</h1></div>
      );
 }
 

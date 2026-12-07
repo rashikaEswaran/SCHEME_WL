@@ -1,24 +1,55 @@
-const authorizedrole = (...allowedRoles)=>{
+const jwt = require("jsonwebtoken")
+const User = require("../models/user")
 
+const authmiddleware = async (req, res, next) => {
+    try{
+        
+    const authheader = req.headers.authorization;
 
+    if(!authheader || !authheader.startsWith("Bearer ")){
+        return res.status(400).json({
+            success: false,
+            message: "Access denied, Token required"
+        })
+    }
 
-    return (req, res, next) => {
+    const token = authheader.split(" ")[1]
 
+    const decoded = jwt.verify(
+        token,
+        process.env.JWT_SECRET
+    )
 
-        if(!req.user){
-            return res.status("401").json({
+    const user = await User.findById(decoded.id).select("_id role")
+
+    if(!user){
+        return res.status(400).json({
+            success: false,
+            message: "User account not found"
+        })
+    }
+
+    req.user = {
+        id: user._id,
+        role: user.role
+    }
+
+    next();
+
+    }catch(error){
+        if(error.name ==="TokenExpiredError" || error.name === "JsonWebTokenError"){
+            return res.status(401).json({
                 success: false,
-                message: "Authentication required"
+                message: "Invalid or Expired Toked"
             })
         }
-        if(!allowedRoles.includes(req.user.role)){
-            return res.status(403).json({
-                success: false,
-                message: "you dont have permisson to access this resource"
-            })
-        }
 
-        next();
+        return res.status(500).json({
+            success: false,
+            message:error.message
+        })
+    }
 
-    }}
-module.exports = authorizedrole;
+}
+
+module.exports = authmiddleware;

@@ -19,8 +19,8 @@ const Signup=async(req,res)=>{
         if(existingUser)
         {
             return res.status(409).json({
-                success:false,
-                exits:true            })
+                success:false
+      })
 
         }await user.save()
 
@@ -32,10 +32,8 @@ const Signup=async(req,res)=>{
 
     }catch(error)
     {
-        res.status(500).json({
-            success:false,
-            message:error.message
-        })
+        
+        next(error);
     }
 } 
 
@@ -93,10 +91,7 @@ const loginUser=async (req,res)=>{
     }
     catch(error)
     {
-        res.status(500).json({
-            success:false,
-            message:error.message
-        });
+       next(error);
     }
 }
 

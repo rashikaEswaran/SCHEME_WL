@@ -8,6 +8,7 @@ import Userdashboard from "./user/dashboard";
 import Usersetting from "./user/settings";
 import Orgsetting from "./org/settings";
 import Login from "./login";
+import Signup from "./signup";
 
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
         <Route path="/userdashboard" element={<Userdashboard/>}/>
         <Route path="/usersetting" element={<Usersetting/>}/>
         <Route path="/orgsetting" element={<Orgsetting/>}/>
+        <Route path="/signup" element={<Signup/>}/>
 
        </Routes>
        </BrowserRouter>

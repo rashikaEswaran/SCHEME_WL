@@ -1,48 +1,54 @@
-import { useEffect, useState } from "react";
 
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import API from "../components/formSchema/api";
 
-function Dashboard()
-{
-    const location=useLocation();
-    const[userdata,setUserdata]=useState("");
-  
-    const checkendpoint=async ()=>
-    {
-        const response=await API.get("/api/get");
-        console.log(response.data)
-    }
-    
- 
-    useEffect(()=>
-    {
-        setUserdata(location.state);
+function Dashboard() {
 
-    },[location.state])
+    const location = useLocation();
 
-    const [userdetails,setUserdetails]=useState([]);
-     useEffect(()=>{
-        const getdata=async ()=>
-        {
-            try
-            {
-                const response=await API.get("/api/users/getuser");
-                if(response.data.success===true)
-                {
-                    setUserdetails(response.data.data)
-                }else{
-                    console.log(response.data.message)
+    const [userdata, setUserdata] = useState({});
+    const [userdetails, setUserdetails] = useState([]);
+
+    useEffect(() => {
+        setUserdata(location.state || {});
+    }, [location.state]);
+
+
+    useEffect(() => {
+        const getdata = async () => {
+            try {
+
+                const token = localStorage.getItem("token");
+
+                if (!token) {
+                    console.log("Token not found. Kindly login.");
+                    return;
                 }
-            }catch(error)
-            {
-                console.log(error.message)
-            }
-          
-        }
-        getdata();
-     },[])
 
+                const response = await API.get("/api/users/getuser",
+                    {
+                        headers: {
+                            Authorization: `Bearer ${token}`
+                        }
+                    }
+                );
+
+                if (response.data.success === true) {
+                    setUserdetails(response.data.data);
+                } else {
+                    console.log(response.data.message);
+                }
+
+            } catch (error) {
+                console.log(
+                    error.response?.data || error.message
+                );
+            }
+        };
+        getdata();
+
+    }, []);
 
     return(
         <div>
@@ -55,7 +61,6 @@ function Dashboard()
                 <Link to={"/schemeregister" }className="rounded-4xl bg-amber-300 text-black w-45 text-center ">Scheme Register</Link>
                 <Link to={"/orgsetting" } className="rounded-4xl bg-amber-300 w-45 text-center">Settings</Link>
             </nav>
-            <button type="button" onClick={checkendpoint}>BUTTON</button>
 
 
             <table> 

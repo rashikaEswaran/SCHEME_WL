@@ -31,9 +31,15 @@ function Login() {
         navigate("/dashboard", {state: response.data.user})
       }
     } catch(error){
+      if(error.response.status === 404)
+              {
+                  toast.error("User Already Exists. Kindly Login")
+                  navigate("/signup")
+              }
          console.log(error.response)
     }
   }
+  
 
   function setdatas(e)
   { 

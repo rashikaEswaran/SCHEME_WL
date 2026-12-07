@@ -1,9 +1,11 @@
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router-dom";
 import { signupschema } from "./components/formSchema/signupschema";
 import toast from "react-hot-toast";
+import API from "./components/formSchema/api";
 
-function signup() {
+function Signup() {
 
 
 
@@ -40,7 +42,7 @@ function signup() {
 
     return ( 
         <div>
-      <div> <h1 className="bg-blue-950 text-white font-extrabold  flex justify-center items-center h-23 text-2xl">USER REGISTERATION</h1> </div>
+      <div> <h1 className="bg-blue-950 text-white font-extrabold  flex justify-center items-center h-23 text-2xl">SIGNUP</h1> </div>
  
       <div className="rounded-2xl bg-white border-2 border-black shadow-lg  shadow-black w-70 h-94 flex items-center justify-center  absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ">
       <form onSubmit={handleSubmit(submit)} className="flex flex-col gap-2">
@@ -52,7 +54,6 @@ function signup() {
        <p>{errors.email?.message}</p>
        <input type="password" placeholder="Enter your password:" {...register("password")}/>
        <p>{errors.password?.message}</p>
-       <input type="text" placeholder="Enter your panid:" {...register("panid")}/>
        <button type="submit"> Signup</button>
        </form>
        
@@ -61,4 +62,4 @@ function signup() {
      );
 }
 
-export default signup;
+export default Signup;

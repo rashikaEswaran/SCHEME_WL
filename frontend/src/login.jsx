@@ -33,7 +33,7 @@ function Login() {
     } catch(error){
       if(error.response.status === 404)
               {
-                  toast.error("User Already Exists. Kindly Login")
+                  toast.error("User Doesn't Exists. Kindly Signup")
                   navigate("/signup")
               }
          console.log(error.response)

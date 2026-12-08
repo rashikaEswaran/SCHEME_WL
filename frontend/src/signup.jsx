@@ -28,10 +28,10 @@ function Signup() {
            if(error.response.status === 409)
         {
             toast.error("User Already Exists. Kindly Login")
-            navigate("/login")
+            navigate("/")
         }
         else{
-            toast.error("Something went wrong")
+            console.log(error.message)
         }
         }
     }

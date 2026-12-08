@@ -17,7 +17,7 @@ function App() {
        <BrowserRouter>
        <Toaster position="top-center"/>
        <Routes>
-        <Route path="/login" element={<Login/>}/>
+        <Route path="/" element={<Login/>}/>
         <Route path="/userregister" element={<Register/>}/>
         <Route path="/schemeregister" element={<Schemess/>}/>
         <Route path="/orgdashboard" element={<Dashboard/>}/>

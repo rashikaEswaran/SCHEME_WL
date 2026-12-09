@@ -22,10 +22,16 @@ const userSchema=new mongoose.Schema(
         {
             type:String,
             required:true
-        },profilePhotoKey:{
+        },
+        profilePhotoKey:{
             type:String,
             default:null
-        }
+        },
+        role: {
+           type: String,
+           enum: ["user", "admin"],
+           default: "user"
+}
     })
 
 

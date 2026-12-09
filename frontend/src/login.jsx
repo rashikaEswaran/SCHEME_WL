@@ -11,7 +11,8 @@ function Login() {
   const[formdata,setFormdata]=useState(
    {
       email:"",
-      password:""
+      password:"",
+      role:""
 
    }
   )
@@ -26,9 +27,17 @@ function Login() {
       if(response.data.success === true){
 
         localStorage.setItem("token",response.data.token)
+          localStorage.setItem("role", response.data.user.role);
 
-        alert("login success");
-        navigate("/dashboard", {state: response.data.user})
+
+         if (response.data.user.role === "admin") {
+                          toast.success("login success!")
+                          navigate("/orgdashboard");
+                    } else {
+                          toast.success("login success!")
+                          navigate("/userdashboard");
+
+                        }
       }
     } catch(error){
       if(error.response.status === 404)
@@ -59,6 +68,10 @@ function Login() {
          <h4 >Enter Password:</h4>
          <input type="password" placeholder="password" name="password" onChange={setdatas}/>
          <br/>
+         <select name="role"  onChange={setdatas}>
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
          <button type="submit" className="rounded-4xl bg-green-500  w-46">SUBMIT!!!</button>
          </form> 
       </div>

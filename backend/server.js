@@ -1,3 +1,7 @@
+const dns = require("node:dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
+
 const express=require("express")
 const cors=require("cors")
 const app=express()
@@ -12,7 +16,7 @@ const  {errormiddleware}  = require("./middleware/errorhandlingmiddleware")
 const  {limit}=require("./middleware/ratelimitmiddleware")
 
 
-const alloworigins=["http://localhost:5174","https://scheme-wl.vercel.app/"]
+const alloworigins=["http://localhost:5173","https://scheme-wl.vercel.app"]
 const corsOption={
     origin: function(origin,callback){
         if(!origin){
@@ -32,7 +36,13 @@ app.use(express.json())
 app.use(limit)
 
 
-app.use("/api/users", userRoutes);
+app.use("/api/users", (req, res, next) => {
+    console.log("USER ROUTER HIT:", req.method, req.originalUrl);
+    next();
+}, userRoutes);
+
+
+
 app.use(errormiddleware)
 
 
@@ -48,4 +58,3 @@ app.get("/api/get",(req,res)=>
 app.listen(5000,()=>{
     console.log("server is running")
 })
-

@@ -1,10 +1,9 @@
 const bcrypt=require("bcrypt");
 const User=require("../models/user")
 const jwt = require("jsonwebtoken");
-const { PutObjectCommand } = require("@aws-sdk/client-s3");
+const { PutObjectCommand ,  GetObjectCommand} = require("@aws-sdk/client-s3");
 const crypto = require("crypto");
 const s3 = require("../config/s3");
-const { GetObjectCommand } = require("@aws-sdk/client-s3");
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
 
 
@@ -74,7 +73,7 @@ const loginUser=async (req,res,next)=>{
         const token = jwt.sign(
             {
                 id:user._id,
-                role:"user"
+                role:user.role
             },
             process.env.JWT_SECRET,
             {
@@ -89,7 +88,8 @@ const loginUser=async (req,res,next)=>{
             user:{
                 id:user._id,
                 name:user.name,
-                email:user.email
+                email:user.email,
+                role:user.role
             }
         });
 
@@ -138,7 +138,7 @@ const uploadProfilePhoto=async (req,res,next)=>{
             
 
 
-            const command=new PutObjectCommad({
+            const command = new PutObjectCommand({
                 Bucket: process.env.AWS_S3_BUCKET_NAME,
                 Key: fileName,
                 Body: req.file.buffer,

@@ -12,7 +12,7 @@ function Login() {
    {
       email:"",
       password:"",
-      role:""
+      role:"user"
 
    }
   )

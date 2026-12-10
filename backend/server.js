@@ -16,7 +16,7 @@ const  {errormiddleware}  = require("./middleware/errorhandlingmiddleware")
 const  {limit}=require("./middleware/ratelimitmiddleware")
 
 
-const alloworigins=["http://localhost:5173","https://scheme-wl.vercel.app"]
+const alloworigins=["http://localhost:5174","https://scheme-wl.vercel.app"]
 const corsOption={
     origin: function(origin,callback){
         if(!origin){
